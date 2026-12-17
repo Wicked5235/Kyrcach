@@ -103,7 +103,6 @@ namespace TaskVariant {
     inline std::string validate(const Input& in) {
         if (!in.parse_error.empty())
             return in.parse_error;
-
         if (!(in.income >= 0.0))
             return "income must be >= 0.0";
         if (!(in.deductions >= 0.0))
@@ -112,7 +111,6 @@ namespace TaskVariant {
             return "horsepower must be >= 0";
         if (!(in.carRate >= 0.0))
             return "carRate must be >= 0.0";
-
         if (in.income > MAX_MONEY)
             return "income must be <= 1e15";
         if (in.deductions > MAX_MONEY)
@@ -121,10 +119,12 @@ namespace TaskVariant {
             return "horsepower must be <= 10000";
         if (in.carRate > MAX_CAR_RATE)
             return "carRate must be <= 10000.0";
+        
+        if (in.horsepower % 7 != 0)
+            return "horsepower must be a multiple of 7";
 
         return "";
     }
-
     inline Output calculate(const Input& in) {
         Output out{};
 
